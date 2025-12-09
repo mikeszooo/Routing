@@ -1,0 +1,18 @@
+<h2>Szczegoly osoby</h2>
+
+<div *ngIf="person; else notFound">
+  <p><strong>Imie:</strong> {{ person.firstName }}</p>
+  <p><strong>Nazwisko:</strong> {{ person.familyName }}</p>
+  <p><strong>Wiek:</strong> {{ person.age }}</p>
+
+  <h3>Adres</h3>
+  <p><strong>Miasto:</strong> {{ person.address?.city }}</p>
+  <p><strong>Ulica:</strong> {{ person.address?.street }}</p>
+  <p><strong>Kod:</strong> {{ person.address?.postCode }}</p>
+</div>
+
+<ng-template #notFound>
+  <p>Nie znaleziono osoby.</p>
+</ng-template>
+
+<p><a routerLink="/">Wroc do listy</a></p>

@@ -1,0 +1,15 @@
+<h2>Lista osob</h2>
+
+<button routerLink="/add">Dodaj osobe</button>
+
+<ul>
+  <li *ngFor="let person of people; let i = index">
+    {{ person.firstName }} {{ person.familyName }} ({{ person.age }})
+    -
+    <a [routerLink]="['/details', i]">Szczegoly</a>
+    |
+    <a href="#" (click)="delete(i); $event.preventDefault()">Usun</a>
+  </li>
+</ul>
+
+<p *ngIf="people.length === 0">Brak zapisanych osob.</p>
